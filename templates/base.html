@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de reservas de canchas deportivas - Polideportivo Comunitario de Milagro">
+    <title>{% block title %}Polideportivo Comunitario{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Overlay para mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">⚽</div>
+                <div>
+                    <div class="sidebar-title">Polideportivo</div>
+                    <div class="sidebar-subtitle">Milagro - Ecuador</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Principal</div>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_home %}{% endblock %}">
+                        <span class="nav-icon">🏠</span>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_canchas %}{% endblock %}">
+                        <span class="nav-icon">🏟️</span>
+                        <span>Canchas</span>
+                    </a>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_reservas %}{% endblock %}">
+                        <span class="nav-icon">📅</span>
+                        <span>Reservar</span>
+                    </a>
+                </div>
+
+                {% if user.is_authenticated %}
+                <div class="nav-section">
+                    <div class="nav-section-title">Mi Cuenta</div>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_mis_reservas %}{% endblock %}">
+                        <span class="nav-icon">📋</span>
+                        <span>Mis Reservas</span>
+                    </a>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_puntos %}{% endblock %}">
+                        <span class="nav-icon">⭐</span>
+                        <span>Mis Puntos</span>
+                    </a>
+                </div>
+
+                {% if user.es_personal or user.es_administrador %}
+                <div class="nav-section">
+                    <div class="nav-section-title">Gestión</div>
+                    {% if user.es_personal or user.es_administrador %}
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_escanear %}{% endblock %}">
+                        <span class="nav-icon">📱</span>
+                        <span>Escanear QR</span>
+                    </a>
+                    {% endif %}
+                    {% if user.es_administrador %}
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_admin_canchas %}{% endblock %}">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Admin Canchas</span>
+                    </a>
+                    <a href="{% url 'core:home' %}" class="nav-link {% block nav_reportes %}{% endblock %}">
+                        <span class="nav-icon">📊</span>
+                        <span>Reportes</span>
+                    </a>
+                    <a href="{% url 'admin:index' %}" class="nav-link">
+                        <span class="nav-icon">🔧</span>
+                        <span>Django Admin</span>
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-footer">
+                {% if user.is_authenticated %}
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        {{ user.first_name|default:user.username|make_list|first|upper }}
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">{{ user.get_full_name|default:user.username }}</div>
+                        <div class="user-role">{{ user.get_rol_display }}</div>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{% url 'core:home' %}" class="btn btn-primary w-full" style="justify-content: center;">
+                    Iniciar Sesión
+                </a>
+                {% endif %}
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="navbar">
+                <div class="navbar-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+                    <h1 class="page-title">{% block page_title %}Inicio{% endblock %}</h1>
+                </div>
+                <div class="navbar-right">
+                    {% if user.is_authenticated %}
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">
+                        ⭐ {{ user.puntos_acumulados }} pts
+                    </span>
+                    <a href="{% url 'core:home' %}" class="navbar-btn" title="Cerrar sesión">🚪</a>
+                    {% else %}
+                    <a href="{% url 'core:home' %}" class="btn btn-sm btn-secondary">Registrarse</a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Messages -->
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>© 2026 Polideportivo Comunitario de Milagro — Sistema de Reservas v1.0</p>
+                <p style="margin-top: 4px;">Desarrollado por Grupo #5 — Arquitectura y Diseño de Software</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Toggle sidebar en mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        // Cerrar sidebar al hacer click en un link (mobile)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    toggleSidebar();
+                }
+            });
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

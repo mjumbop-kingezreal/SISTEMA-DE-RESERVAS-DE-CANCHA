@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Polideportivo Comunitario — Reserva tu cancha{% endblock %}
+{% block nav_home %}active{% endblock %}
+{% block page_title %}Inicio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Sistema en línea
+        </div>
+        <h1>Reserva tu cancha<br>deportiva al instante</h1>
+        <p>
+            Consulta disponibilidad, reserva en segundos y presenta tu código QR 
+            al llegar. ¡Acumula puntos por cada visita y canjéalos por premios!
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'core:home' %}" class="btn btn-primary btn-lg">
+                🏟️ Ver canchas disponibles
+            </a>
+            <a href="{% url 'core:home' %}" class="btn btn-secondary btn-lg">
+                📋 ¿Cómo funciona?
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-grid">
+    <div class="stat-card animate-slide-up stagger-1">
+        <div class="stat-card-header">
+            <div class="stat-icon green">🏟️</div>
+        </div>
+        <div class="stat-value">{{ canchas_activas }}</div>
+        <div class="stat-label">Canchas disponibles</div>
+    </div>
+    <div class="stat-card animate-slide-up stagger-2">
+        <div class="stat-card-header">
+            <div class="stat-icon blue">⚽</div>
+        </div>
+        <div class="stat-value">5</div>
+        <div class="stat-label">Deportes diferentes</div>
+    </div>
+    <div class="stat-card animate-slide-up stagger-3">
+        <div class="stat-card-header">
+            <div class="stat-icon yellow">📱</div>
+        </div>
+        <div class="stat-value">QR</div>
+        <div class="stat-label">Acceso con código QR</div>
+    </div>
+    <div class="stat-card animate-slide-up stagger-4">
+        <div class="stat-card-header">
+            <div class="stat-icon purple">⭐</div>
+        </div>
+        <div class="stat-value">10</div>
+        <div class="stat-label">Puntos por reserva</div>
+    </div>
+</div>
+
+<!-- Features -->
+<div class="section-header">
+    <div>
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <p class="section-subtitle">Reserva tu cancha en 3 simples pasos</p>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card animate-slide-up stagger-1">
+        <div class="feature-icon">1️⃣</div>
+        <h3>Consulta disponibilidad</h3>
+        <p>Explora las canchas disponibles por fecha, horario y tipo de deporte. Ve en tiempo real qué franjas horarias están libres.</p>
+    </div>
+    <div class="feature-card animate-slide-up stagger-2">
+        <div class="feature-icon">2️⃣</div>
+        <h3>Reserva al instante</h3>
+        <p>Selecciona tu cancha y horario preferido. El sistema confirma tu reserva y genera un código QR único de acceso.</p>
+    </div>
+    <div class="feature-card animate-slide-up stagger-3">
+        <div class="feature-icon">3️⃣</div>
+        <h3>Presenta tu QR</h3>
+        <p>Llega al polideportivo y muestra tu código QR. El personal lo escanea y ¡listo! Accede a tu cancha y acumula puntos.</p>
+    </div>
+</div>
+
+<!-- Sport Types -->
+<div class="section-header mt-3">
+    <div>
+        <h2 class="section-title">Nuestros deportes</h2>
+        <p class="section-subtitle">Variedad de canchas para todos los gustos</p>
+    </div>
+</div>
+
+<div class="features-grid">
+    <div class="feature-card">
+        <div class="feature-icon">⚽</div>
+        <h3>Fútbol</h3>
+        <p>Canchas de césped sintético con iluminación nocturna para partidos 5v5 y 7v7.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🏀</div>
+        <h3>Básquet</h3>
+        <p>Canchas techadas con tableros profesionales para juegos de media y cancha completa.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🏐</div>
+        <h3>Vóley</h3>
+        <p>Canchas con red profesional, tanto de arena como de piso para voleibol indoor.</p>
+    </div>
+</div>
+{% endblock %}
